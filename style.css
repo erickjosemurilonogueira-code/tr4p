@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: linear-gradient(to bottom, #000, #1a1a1a);
+  color: white;
+  font-family: 'Arial', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #111;
+  padding: 1rem 2rem;
+  border-bottom: 2px solid #d90429;
+  position: relative;
+}
+
+.logo {
+  font-size: 2rem;
+  font-weight: bold;
+  color: #d90429;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: white;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #d90429;
+}
+
+.contador {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #d90429;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+.contador img {
+  width: 20px;
+  height: 20px;
+  filter: grayscale(100%);
+}
+
+/* INTRO */
+.intro {
+  height: 100vh;
+  background: #000;
+  color: #d90429;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.intro input {
+  padding: 0.8rem;
+  font-size: 1rem;
+  border: 2px solid #d90429;
+  background-color: #111;
+  color: white;
+  border-radius: 8px;
+  width: 80%;
+  max-width: 300px;
+}
+
+.intro button {
+  background-color: #d90429;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  font-size: 1rem;
+  cursor: pointer;
+  color: white;
+  border-radius: 8px;
+}
+
+/* MAIN & HERO */
+#site {
+  flex: 1;
+  flex-direction: column;
+  display: none;
+}
+
+main {
+  flex: 1;
+}
+
+.hero {
+  text-align: center;
+  padding: 5rem 2rem;
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  color: #d90429;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+#acessarBtn {
+  margin-top: 2rem;
+  padding: 1rem 2rem;
+  background-color: #d90429;
+  color: #fff;
+  font-size: 1.2rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #d90429;
+  transition: 0.3s ease;
+}
+
+#acessarBtn:hover {
+  background-color: #ff002f;
+  transform: scale(1.05);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 2rem;
+  background: #111;
+  border-top: 2px solid #d90429;
+  color: #666;
+  margin-top: auto;
+}
+
+/* GALERIA */
+.fotos {
+  padding: 4rem 2rem;
+  text-align: center;
+}
+
+.fotos h2 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: #d90429;
+}
+
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* aumentado de 250px para 300px */
+  gap: 1.5rem;
+  padding: 2rem;
+  justify-items: center;
+}
+
+.galeria img {
+  width: 100%;
+  height: 250px; /* aumentado de 200px para 250px */
+  object-fit: cover;
+  border: 2px solid #d90429;
+  border-radius: 8px;
+  box-shadow: 0 0 10px #d90429;
+  transition: transform 0.3s;
+}
+
+.galeria img:hover {
+  transform: scale(1.05);
+}
+
+
+/* LOADING */
+.loading-screen {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;
+  color: #d90429;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.loading-text {
+  font-size: 2rem;
+  font-family: monospace;
+  display: flex;
+  gap: 0.2rem;
+  animation: pulse 1.5s infinite;
+}
+
+.loading-text .dot {
+  animation: blink 1.5s infinite;
+}
+
+.loading-text .dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.loading-text .dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes blink {
+  0%, 20% { opacity: 0; }
+  50% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* RESPONSIVO */
+@media screen and (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .intro {
+    padding: 2rem;
+  }
+
+  .contador {
+    position: static;
+    margin-top: 1rem;
+    justify-content: center;
+  }
+}
